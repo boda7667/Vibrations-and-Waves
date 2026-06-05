@@ -1,0 +1,2329 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورس فيزياء الهندسة - PHM 021</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700;900&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1525;
+    --bg3: #141c30;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --gold: #ffd700;
+    --green: #00ff88;
+    --red: #ff4444;
+    --text: #e8eaf6;
+    --text2: #8892b0;
+    --border: rgba(0,212,255,0.2);
+    --card: rgba(15,21,37,0.9);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(0,212,255,0.3), transparent),
+      radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.2), transparent),
+      radial-gradient(1px 1px at 50% 80%, rgba(124,58,237,0.3), transparent),
+      radial-gradient(2px 2px at 70% 60%, rgba(0,212,255,0.1), transparent);
+    background-size: 200px 200px, 300px 300px, 150px 150px, 400px 400px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #1a0a2e 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(0,212,255,0.05) 0%, transparent 60%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+
+  .course-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent3), var(--accent));
+    color: white;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent3), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    color: var(--text2);
+    font-size: 1.1rem;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .nav-links {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 0 20px;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 7px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .nav-link:hover, .nav-link.active {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* SECTIONS */
+  .section { padding: 50px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* ROADMAP */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .chapter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(0,212,255,0.1), transparent);
+    border-radius: 50%;
+  }
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0,212,255,0.15);
+  }
+  .ch-num {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .ch-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .ch-desc {
+    font-size: 0.85rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .ch-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .tag {
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(124,58,237,0.4);
+    color: #a78bfa;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+  }
+
+  /* CONTENT BLOCKS */
+  .content-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+  }
+  .block-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* CONCEPT BOX */
+  .concept {
+    background: rgba(0,212,255,0.05);
+    border-right: 3px solid var(--accent);
+    padding: 15px 20px;
+    border-radius: 0 10px 10px 0;
+    margin: 15px 0;
+  }
+  .concept-title {
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+
+  /* LAW BOX */
+  .law-box {
+    background: rgba(255,107,53,0.08);
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+  }
+  .law-title {
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 12px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .formula {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,107,53,0.2);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin: 10px 0;
+    text-align: center;
+    letter-spacing: 1px;
+    direction: ltr;
+  }
+  .formula-note {
+    font-size: 0.85rem;
+    color: var(--text2);
+    margin-top: 8px;
+  }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 15px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th {
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    padding: 12px 15px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+  }
+  td {
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text2);
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* EXAM KEY */
+  .exam-key {
+    background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,107,53,0.05));
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 12px;
+    padding: 22px;
+    margin: 15px 0;
+  }
+  .exam-key-title {
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .key-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+    color: var(--text);
+    font-size: 0.92rem;
+  }
+  .key-item:last-child { border-bottom: none; }
+  .key-icon { color: var(--gold); flex-shrink: 0; margin-top: 3px; }
+
+  /* TRICK BOX */
+  .trick-box {
+    background: rgba(0,255,136,0.05);
+    border: 1px solid rgba(0,255,136,0.25);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 12px 0;
+  }
+  .trick-title {
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  .trick-item {
+    color: var(--text2);
+    font-size: 0.88rem;
+    padding: 5px 0;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .trick-item::before { content: '⚡'; flex-shrink: 0; }
+
+  /* ERROR BOX */
+  .error-box {
+    background: rgba(255,68,68,0.05);
+    border: 1px solid rgba(255,68,68,0.25);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 12px 0;
+  }
+  .error-title {
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .error-item {
+    color: var(--text2);
+    font-size: 0.88rem;
+    padding: 4px 0;
+    display: flex;
+    gap: 8px;
+  }
+  .error-item::before { content: '❌'; flex-shrink: 0; }
+
+  /* SOLVED EXAMPLE */
+  .example {
+    background: rgba(124,58,237,0.07);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 12px;
+    padding: 22px;
+    margin: 18px 0;
+  }
+  .example-title {
+    color: #a78bfa;
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 1rem;
+  }
+  .example-step {
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+  .step-label {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  /* CHEAT SHEET */
+  .cheat-sheet {
+    background: linear-gradient(135deg, #0f1525, #1a0f2e);
+    border: 2px solid var(--accent3);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 20px 0;
+  }
+  .cheat-title {
+    color: #a78bfa;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .cheat-item {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .cheat-label {
+    font-size: 0.75rem;
+    color: #a78bfa;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .cheat-formula {
+    font-family: monospace;
+    color: var(--gold);
+    font-size: 1rem;
+    direction: ltr;
+  }
+
+  /* QUESTIONS */
+  .questions-grid {
+    display: grid;
+    gap: 12px;
+  }
+  .question-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .question-item:hover { border-color: var(--accent); }
+  .q-num {
+    background: rgba(0,212,255,0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .q-text { font-size: 0.92rem; color: var(--text2); line-height: 1.6; }
+  .q-answer {
+    display: none;
+    background: rgba(0,255,136,0.05);
+    border-top: 1px dashed rgba(0,255,136,0.2);
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 0.88rem;
+    color: var(--green);
+  }
+  .question-item.open .q-answer { display: block; }
+
+  /* SUMMARY */
+  .summary-box {
+    background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(124,58,237,0.05));
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 16px;
+    padding: 25px;
+    margin: 20px 0;
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    height: 4px;
+    margin: 8px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    border-radius: 20px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 9px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.88rem;
+    transition: all 0.3s;
+  }
+  .tab-btn:hover, .tab-btn.active {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* LIST STYLES */
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    padding: 8px 0;
+    padding-right: 20px;
+    position: relative;
+    color: var(--text2);
+    font-size: 0.92rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .styled-list li::before {
+    content: '◆';
+    position: absolute;
+    right: 0;
+    color: var(--accent);
+    font-size: 0.6rem;
+    top: 12px;
+  }
+  .styled-list li strong { color: var(--text); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    h1 { font-size: 1.8rem; }
+    .roadmap-grid { grid-template-columns: 1fr; }
+    .cheat-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .content-block, .chapter-card { animation: fadeIn 0.5s ease; }
+
+  .highlight { color: var(--accent); font-weight: 600; }
+  .highlight-orange { color: var(--accent2); font-weight: 600; }
+  .highlight-gold { color: var(--gold); font-weight: 600; }
+  .highlight-green { color: var(--green); font-weight: 600; }
+
+  p { color: var(--text2); line-height: 1.8; margin-bottom: 10px; }
+  p:last-child { margin-bottom: 0; }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 25px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="course-badge">PHM 021 • Engineering Physics</div>
+    <h1>🔬 كورس فيزياء الهندسة</h1>
+    <p class="subtitle">شرح مبسط باللهجة المصرية • من الصفر للاحتراف • د. محمود عثامنة</p>
+    <div style="margin-top:15px; color: var(--text2); font-size:0.85rem;">
+      جامعة عين شمس • كلية الهندسة • 10 فصول • الكورس الكامل
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link active" onclick="showSection('roadmap')">🗺️ Roadmap</button>
+    <button class="nav-link" onclick="showSection('ch1')">الفصل 1: القوى والطاقة</button>
+    <button class="nav-link" onclick="showSection('ch2')">الفصل 2: SHM</button>
+    <button class="nav-link" onclick="showSection('ch3')">الفصل 3: Mass-Spring</button>
+    <button class="nav-link" onclick="showSection('ch4')">الفصل 4: التخميد</button>
+    <button class="nav-link" onclick="showSection('ch5')">الفصل 5: الرنين</button>
+    <button class="nav-link" onclick="showSection('ch7')">الفصل 7: الموجات</button>
+    <button class="nav-link" onclick="showSection('ch9')">الفصل 9: التداخل</button>
+    <button class="nav-link" onclick="showSection('ch10')">الفصل 10: الحيود</button>
+  </div>
+</nav>
+
+<!-- ======================== ROADMAP ======================== -->
+<div id="roadmap" class="section" style="display:block">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">🗺️</div>
+    خريطة المنهج الكاملة (Roadmap)
+  </div>
+
+  <div class="content-block" style="margin-bottom:25px">
+    <div class="block-title">🎯 فكرة المنهج العامة</div>
+    <p>
+      المنهج ده بيتكلم عن <span class="highlight">الحركة والموجات والضوء</span> في مستوى هندسي متقدم.
+      الفكرة الكبيرة إن كل حاجة حواليك بتتحرك، وتعرف تفهم وتحسب الحركة دي بالمعادلات ده هو هدف الكورس.
+    </p>
+    <p>
+      هتبدأ بـ <span class="highlight-orange">القوى والطاقة</span>، تتعلم الحركة الدائرية والشغل والطاقة.
+      بعدين تدخل عالم <span class="highlight">الاهتزازات (SHM)</span> وتشوف إزاي جسم بيتذبذب.
+      ثم تاخد تأثير الاحتكاك (التخميد) وتضيف قوة خارجية (الرنين).
+      وفي النهاية تدخل عالم <span class="highlight-gold">الموجات والضوء</span>.
+    </p>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width:100%"></div>
+    </div>
+  </div>
+
+  <div class="roadmap-grid">
+    <div class="chapter-card" onclick="showSection('ch1')">
+      <div class="ch-num">Chapter 01 • الأساس</div>
+      <div class="ch-title">⚡ القوى، الشغل، والطاقة</div>
+      <div class="ch-desc">الحركة الخطية والدائرية + قوانين نيوتن + شغل القوى + الطاقة الحركية والكامنة + حفظ الطاقة</div>
+      <div class="ch-tags">
+        <span class="tag">Force</span>
+        <span class="tag">Work & Energy</span>
+        <span class="tag">Circular Motion</span>
+      </div>
+    </div>
+
+    <div class="chapter-card" onclick="showSection('ch2')">
+      <div class="ch-num">Chapter 02 • المفهوم الجوهري</div>
+      <div class="ch-title">🔄 الحركة التوافقية البسيطة (SHM)</div>
+      <div class="ch-desc">تعريف SHM + معادلات الإزاحة والسرعة والتسارع + الإطوار + العلاقة مع الحركة الدائرية</div>
+      <div class="ch-tags">
+        <span class="tag">SHM</span>
+        <span class="tag">Amplitude</span>
+        <span class="tag">Phase</span>
+      </div>
+    </div>
+
+    <div class="chapter-card" onclick="showSection('ch3')">
+      <div class="ch-num">Chapter 03 • التطبيق</div>
+      <div class="ch-title">🌀 نظام الكتلة والزنبرك</div>
+      <div class="ch-desc">قانون هوك + معادلة الحركة + الزنابرك المتسلسلة والمتوازية + البندول البسيط + طاقة SHM</div>
+      <div class="ch-tags">
+        <span class="tag">Hooke's Law</span>
+        <span class="tag">Springs</span>
+        <span class="tag">Pendulum</span>
+      </div>
+    </div>
+
+    <div class="chapter-card" onclick="showSection('ch4')">
+      <div class="ch-num">Chapter 04 • الواقع</div>
+      <div class="ch-title">📉 الاهتزاز المخمد</div>
+      <div class="ch-desc">تأثير الاحتكاك + Under/Over/Critical Damping + اللوغاريتم التناقصي + معادلة الحركة المخمدة</div>
+      <div class="ch-tags">
+        <span class="tag">Damping</span>
+        <span class="tag">Decay</span>
+        <span class="tag">Critical</span>
+      </div>
+    </div>
+
+    <div class="chapter-card" onclick="showSection('ch5')">
+      <div class="ch-num">Chapter 05 • الذروة</div>
+      <div class="ch-title">📡 الاهتزاز القسري والرنين</div>
+      <div class="ch-desc">تأثير قوة خارجية + رنين الإزاحة ورنين السرعة + الحل المستقر والعابر</div>
+      <div class="ch-tags">
+        <span class="tag">Resonance</span>
+        <span class="tag">Forced Oscillation</span>
+        <span class="tag">Steady State</span>
+      </div>
+    </div>
+
+    <div class="chapter-card" onclick="showSection('ch7')">
+      <div class="ch-num">Chapter 07 • الانتشار</div>
+      <div class="ch-title">〰️ حركة الموجات</div>
+      <div class="ch-desc">أنواع الموجات + معادلة الموجة + سرعة الطور + المعادلة التفاضلية للموجة + الوتر المشدود</div>
+      <div class="ch-tags">
+        <span class="tag">Wave Equation</span>
+        <span class="tag">Phase Velocity</span>
+        <span class="tag">Transverse/Longitudinal</span>
+      </div>
+    </div>
+
+    <div class="chapter-card" onclick="showSection('ch9')">
+      <div class="ch-num">Chapter 09 • التداخل</div>
+      <div class="ch-title">🌊 انعكاس الموجات والتداخل</div>
+      <div class="ch-desc">الموجات الساكنة + الدقات + بصريات: تداخل الأغشية الرقيقة + حلقات نيوتن + تجربة يونج</div>
+      <div class="ch-tags">
+        <span class="tag">Interference</span>
+        <span class="tag">Standing Waves</span>
+        <span class="tag">Newton's Rings</span>
+      </div>
+    </div>
+
+    <div class="chapter-card" onclick="showSection('ch10')">
+      <div class="ch-num">Chapter 10 • الحيود</div>
+      <div class="ch-title">💡 حيود الضوء</div>
+      <div class="ch-desc">مبدأ هيجنز + حيود الشق الفردي + شبكة الحيود + الدقة وحد رايلي</div>
+      <div class="ch-tags">
+        <span class="tag">Diffraction</span>
+        <span class="tag">Single Slit</span>
+        <span class="tag">Diffraction Grating</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dependency Map -->
+  <div class="content-block" style="margin-top:30px">
+    <div class="block-title">🔗 خريطة التبعيات (من يعتمد على مَن؟)</div>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>الفصل</th>
+          <th>يحتاج فهم</th>
+          <th>ملاحظة</th>
+        </tr>
+        <tr>
+          <td><span class="highlight">Ch. 1</span></td>
+          <td>لا شيء (نقطة البداية)</td>
+          <td>اتقنه كويس لأنه أساس كل حاجة</td>
+        </tr>
+        <tr>
+          <td><span class="highlight">Ch. 2 (SHM)</span></td>
+          <td>Ch. 1 + حساب تفاضل بسيط</td>
+          <td>أهم فصل في المنهج</td>
+        </tr>
+        <tr>
+          <td><span class="highlight">Ch. 3</span></td>
+          <td>Ch. 1 + Ch. 2</td>
+          <td>تطبيق SHM على زنبرك وبندول</td>
+        </tr>
+        <tr>
+          <td><span class="highlight">Ch. 4</span></td>
+          <td>Ch. 2 + Ch. 3 + معادلات تفاضلية</td>
+          <td>الأصعب رياضياً</td>
+        </tr>
+        <tr>
+          <td><span class="highlight">Ch. 5</span></td>
+          <td>Ch. 4 (لازم تفهمه الأول)</td>
+          <td>امتداد طبيعي للتخميد</td>
+        </tr>
+        <tr>
+          <td><span class="highlight">Ch. 7</span></td>
+          <td>Ch. 2 (SHM أساسي للموجات)</td>
+          <td>بداية جزء الموجات</td>
+        </tr>
+        <tr>
+          <td><span class="highlight">Ch. 9</span></td>
+          <td>Ch. 7 + بصريات أساسية</td>
+          <td>الأطول محتوى</td>
+        </tr>
+        <tr>
+          <td><span class="highlight">Ch. 10</span></td>
+          <td>Ch. 9 + Ch. 7</td>
+          <td>آخر فصل، فيه مسائل عملية</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======================== CH1 ======================== -->
+<div id="ch1" class="section" style="display:none">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">⚡</div>
+    الفصل الأول: القوى، الشغل، والطاقة
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch1','concepts')">📖 المفاهيم</button>
+    <button class="tab-btn" onclick="showTab('ch1','laws')">📐 القوانين</button>
+    <button class="tab-btn" onclick="showTab('ch1','examples')">✏️ أمثلة محلولة</button>
+    <button class="tab-btn" onclick="showTab('ch1','exam')">🔑 مفاتيح الامتحان</button>
+    <button class="tab-btn" onclick="showTab('ch1','cheat')">📋 Cheat Sheet</button>
+    <button class="tab-btn" onclick="showTab('ch1','questions')">❓ أسئلة تدريبية</button>
+  </div>
+
+  <!-- CONCEPTS TAB -->
+  <div id="ch1-concepts" class="tab-content active">
+    <div class="content-block">
+      <div class="block-title">💡 الفكرة الأساسية</div>
+      <div class="concept">
+        <div class="concept-title">إيه هو هدف الفصل ده؟</div>
+        <p>
+          تخيل عندك عربية بتحركها، وعايز تعرف:
+          <span class="highlight">قد إيه بتستهلك طاقة؟</span> — ده سؤال الطاقة الحركية.
+          <span class="highlight-orange">لو رفعتها فوق، كام طاقة ضيفت فيها؟</span> — ده سؤال الطاقة الكامنة.
+          <span class="highlight-gold">لو الأرض ملساء ماتصرفش طاقة إيه؟</span> — ده قانون الحفظ.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">1️⃣ الحركة الخطية</div>
+      <p>عندنا 4 كميات بتوصف الحركة:</p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>الكمية</th>
+            <th>التعريف</th>
+            <th>الرمز</th>
+            <th>الوحدة</th>
+            <th>نوعها</th>
+          </tr>
+          <tr>
+            <td>الإزاحة</td>
+            <td>التغيير في الموضع</td>
+            <td class="highlight" style="direction:ltr">x, Δx</td>
+            <td>m</td>
+            <td>متجه</td>
+          </tr>
+          <tr>
+            <td>السرعة</td>
+            <td>معدل تغيير الإزاحة</td>
+            <td class="highlight" style="direction:ltr">v = dx/dt</td>
+            <td>m/s</td>
+            <td>متجه</td>
+          </tr>
+          <tr>
+            <td>التسارع</td>
+            <td>معدل تغيير السرعة</td>
+            <td class="highlight" style="direction:ltr">a = dv/dt</td>
+            <td>m/s²</td>
+            <td>متجه</td>
+          </tr>
+          <tr>
+            <td>كمية الحركة</td>
+            <td>m × v</td>
+            <td class="highlight" style="direction:ltr">p = mv</td>
+            <td>kg·m/s</td>
+            <td>متجه</td>
+          </tr>
+        </table>
+      </div>
+      <div class="trick-box">
+        <div class="trick-title">⚡ تريكة مهمة: اتجاه v والـ a</div>
+        <div class="trick-item">لو الجسم بيسرّع → v و a في نفس الاتجاه</div>
+        <div class="trick-item">لو الجسم بيتباطأ → v و a في اتجاهين معاكسين</div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">2️⃣ الحركة الدائرية</div>
+      <div class="concept">
+        <div class="concept-title">الفرق الجوهري بين الحركة الخطية والدائرية</div>
+        <p>في الحركة الدائرية، في مقابل كل كمية خطية، في كمية زاوية مناظرة ليها:</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>الخطية</th>
+            <th>الزاوية</th>
+            <th>العلاقة</th>
+          </tr>
+          <tr>
+            <td>s (مسافة)</td>
+            <td>θ (إزاحة زاوية / rad)</td>
+            <td style="direction:ltr" class="highlight">s = rθ</td>
+          </tr>
+          <tr>
+            <td>v (سرعة خطية)</td>
+            <td>ω (سرعة زاوية / rad/s)</td>
+            <td style="direction:ltr" class="highlight">v = rω</td>
+          </tr>
+          <tr>
+            <td>a (تسارع)</td>
+            <td>α (تسارع زاوي / rad/s²)</td>
+            <td style="direction:ltr" class="highlight">at = rα</td>
+          </tr>
+        </table>
+      </div>
+      <div class="concept" style="margin-top:15px">
+        <div class="concept-title">التسارع في الحركة الدائرية: نوعين!</div>
+        <p>
+          <span class="highlight">التسارع المركزي (Centripetal):</span> باتجاه المركز دايماً، موجود حتى لو السرعة ثابتة.
+          <br>
+          <span class="highlight-orange">التسارع المماسي (Tangential):</span> موجود بس لو السرعة الزاوية بتتغير.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">3️⃣ الشغل (Work)</div>
+      <div class="concept">
+        <div class="concept-title">ببساطة شديدة: إيه هو الشغل؟</div>
+        <p>
+          الشغل = الطاقة اللي بتتنقل للجسم بسبب قوة.
+          لو القوة في نفس اتجاه الحركة → <span class="highlight-green">شغل موجب</span>.
+          لو القوة عكس الحركة → <span class="highlight" style="color:var(--red)">شغل سالب</span>.
+          لو القوة عمودية على الحركة → <span class="highlight">الشغل صفر</span>.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">4️⃣ القوى المحافظة والغير محافظة</div>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>قوى محافظة (Conservative)</th>
+            <th>قوى غير محافظة</th>
+          </tr>
+          <tr>
+            <td>الشغل مش بيعتمد على المسار، بس على بداية ونهاية</td>
+            <td>الشغل بيعتمد على المسار</td>
+          </tr>
+          <tr>
+            <td>الشغل على مسار مغلق = صفر</td>
+            <td>الطاقة بتضيع (حرارة، صوت، إلخ)</td>
+          </tr>
+          <tr>
+            <td>مثال: الجاذبية، قوة الزنبرك</td>
+            <td>مثال: الاحتكاك</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAWS TAB -->
+  <div id="ch1-laws" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">📐 القوانين الأساسية للفصل الأول</div>
+
+      <div class="law-box">
+        <div class="law-title">⚡ قانون نيوتن الثاني</div>
+        <div class="formula">ΣF = ma = d(mv)/dt</div>
+        <div class="formula-note">
+          <strong>F</strong> = القوة المحصلة (N) &nbsp;|&nbsp;
+          <strong>m</strong> = الكتلة (kg) &nbsp;|&nbsp;
+          <strong>a</strong> = التسارع (m/s²)
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">🔄 معادلات الحركة الدائرية (منتظمة - α=0)</div>
+        <div class="formula">v = rω &nbsp;|&nbsp; s = rθ &nbsp;|&nbsp; ac = v²/r = rω²</div>
+        <div class="formula-note">
+          <strong>r</strong> = نصف القطر &nbsp;|&nbsp;
+          <strong>ω</strong> = السرعة الزاوية (rad/s) &nbsp;|&nbsp;
+          <strong>ac</strong> = التسارع المركزي
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">🔄 معادلات الحركة الزاوية (α = ثابت)</div>
+        <div class="formula">ωf = ωi + αt &nbsp;|&nbsp; θ = ωi·t + ½αt² &nbsp;|&nbsp; ωf² = ωi² + 2αθ</div>
+        <div class="formula-note">نفس معادلات الحركة الخطية بس باستبدال: x→θ, v→ω, a→α</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">💼 قانون الشغل</div>
+        <div class="formula">W = F · d · cos(θ)</div>
+        <div class="formula-note">
+          <strong>θ</strong> = الزاوية بين القوة والإزاحة &nbsp;|&nbsp;
+          <strong>W</strong> = الشغل (Joule = N·m)
+          <br><br>
+          للشغل بقوة متغيرة:
+        </div>
+        <div class="formula">W = ∫F·dx</div>
+        <div class="formula-note">يساوي المساحة تحت منحنى F-x</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">⚡ الطاقة الحركية (Kinetic Energy)</div>
+        <div class="formula">K = ½mv²</div>
+        <div class="formula-note">
+          الوحدة: Joule (J) &nbsp;|&nbsp; دايماً موجبة أو صفر
+          <br>نظرية الشغل-طاقة: W = ΔK = K₂ - K₁
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">🏔️ الطاقة الكامنة الجذبية</div>
+        <div class="formula">U = mgh</div>
+        <div class="formula-note">
+          <strong>m</strong> = الكتلة &nbsp;|&nbsp;
+          <strong>g</strong> = 9.8 m/s² &nbsp;|&nbsp;
+          <strong>h</strong> = الارتفاع من المرجع
+          <br>المرجع اختياري - اختار أسهل نقطة!
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">🌿 قانون تدرج الطاقة الكامنة</div>
+        <div class="formula">F = -dU/dx &nbsp;|&nbsp; F⃗ = -∇U</div>
+        <div class="formula-note">
+          القوة المحافظة = سالب مشتقة الطاقة الكامنة.
+          عند التوازن: dU/dx = 0 (الطاقة عند حد أدنى = توازن مستقر)
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">♻️ قانون حفظ الطاقة الميكانيكية</div>
+        <div class="formula">E = K + U = ثابت &nbsp;(لو لا احتكاك)</div>
+        <div class="formula">K₁ + U₁ = K₂ + U₂</div>
+        <div class="formula-note">
+          مع احتكاك: W_ext = ΔK + ΔU = ΔE
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">📊 جدول: متى أستخدم كل قانون؟</div>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>السؤال</th>
+            <th>القانون المناسب</th>
+            <th>تريكة</th>
+          </tr>
+          <tr>
+            <td>إيجاد قوة أو تسارع</td>
+            <td style="direction:ltr">ΣF = ma</td>
+            <td>ارسم FBD أولاً</td>
+          </tr>
+          <tr>
+            <td>إيجاد سرعة من ارتفاع</td>
+            <td>حفظ الطاقة</td>
+            <td>أسرع وأسهل من نيوتن</td>
+          </tr>
+          <tr>
+            <td>إيجاد شغل قوة متغيرة</td>
+            <td style="direction:ltr">W = ∫F dx = Area under F-x</td>
+            <td>احسب المساحة بيانياً</td>
+          </tr>
+          <tr>
+            <td>إيجاد سرعة نقطة معينة + احتكاك</td>
+            <td style="direction:ltr">W_ext = ΔK + ΔU</td>
+            <td>احتكاك = شغل سالب</td>
+          </tr>
+          <tr>
+            <td>نقطة التوازن</td>
+            <td style="direction:ltr">F = -dU/dx = 0</td>
+            <td>الحد الأدنى لـ U = توازن مستقر</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMPLES TAB -->
+  <div id="ch1-examples" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">✏️ أمثلة محلولة خطوة بخطوة</div>
+
+      <div class="example">
+        <div class="example-title">مثال 1: إيقاف عربية (قوة متوسطة)</div>
+        <p style="margin-bottom:12px"><strong>المطلوب:</strong> عربية كتلتها 1500 kg بتتحرك بسرعة 100 km/h. المطلوب إيقافها في مسافة 55m. إيه القوة اللازمة؟</p>
+
+        <div class="example-step">
+          <div class="step-label">الخطوة 1: تحويل الوحدات</div>
+          100 km/h = 100 × (1000/3600) = <strong>27.8 m/s</strong>
+        </div>
+        <div class="example-step">
+          <div class="step-label">الخطوة 2: إيجاد التسارع</div>
+          استخدم: v² = v₀² + 2ax<br>
+          0 = (27.8)² + 2·a·55 → <strong>a = -7 m/s²</strong> (سالب لأنه تباطؤ)
+        </div>
+        <div class="example-step">
+          <div class="step-label">الخطوة 3: إيجاد القوة</div>
+          ΣF = ma = 1500 × (-7) = <strong class="highlight-orange">-1.1 × 10⁴ N</strong>
+          <br>(الإشارة السالبة = القوة ضد الحركة)
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-title">مثال 2: حفظ الطاقة (Roller Coaster)</div>
+        <p style="margin-bottom:12px"><strong>المطلوب:</strong> عربة أفعوانية m=80kg، سرعة عند A = 20 m/s، ارتفاع A = 200m. إيجاد السرعة عند B (ارتفاع 0m) وعند C (ارتفاع 150m). بدون احتكاك.</p>
+
+        <div class="example-step">
+          <div class="step-label">الخطوة 1: إيجاد الطاقة الكلية عند A</div>
+          E = K + U = ½mv² + mgh<br>
+          E = ½(80)(20)² + (80)(9.8)(200)<br>
+          E = 16000 + 156800 = <strong>1.73 × 10⁵ J</strong>
+        </div>
+        <div class="example-step">
+          <div class="step-label">الخطوة 2: عند B (h=0)</div>
+          E_A = E_B → 1.73×10⁵ = ½(80)v²<br>
+          v² = 2×1.73×10⁵/80 → <strong>v = 65.7 m/s</strong>
+        </div>
+        <div class="example-step">
+          <div class="step-label">الخطوة 3: عند C (h=150m)</div>
+          1.73×10⁵ = ½(80)v² + (80)(9.8)(150)<br>
+          v² = (1.73×10⁵ - 117600)/40 → <strong>v = 34.4 m/s</strong>
+        </div>
+        <div class="trick-box" style="margin-top:12px">
+          <div class="trick-title">تريكة الامتحان</div>
+          <div class="trick-item">الطاقة الكلية بتفضل ثابتة على طول المسار (لو ملاقيش احتكاك)، مش محتاج تحسبها في كل نقطة!</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-title">مثال 3: إيجاد نقاط التوازن من دالة U(x)</div>
+        <p style="margin-bottom:12px">جسيم متأثر بقوة <strong>F = (−Ax + Bx²) î N</strong>. أ) أوجد U(x) مع U=0 عند x=0. ب) التغيير في U وK من x=2m لـ x=3m.</p>
+
+        <div class="example-step">
+          <div class="step-label">الجزء أ: إيجاد U(x)</div>
+          dU = -F dx<br>
+          U(x) = -∫F dx = -∫(−Ax + Bx²) dx<br>
+          <strong>U(x) = Ax²/2 − Bx³/3</strong>
+        </div>
+        <div class="example-step">
+          <div class="step-label">الجزء ب: التغيير في الطاقة</div>
+          ΔU = U(3) - U(2) = (9A/2 - 9B) - (2A - 8B/3)<br>
+          ΔK = -ΔU (قانون الحفظ في مجال محافظ)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM TAB -->
+  <div id="ch1-exam" class="tab-content">
+    <div class="exam-key">
+      <div class="exam-key-title">🔑 مفاتيح الامتحان - الفصل الأول</div>
+
+      <div class="key-item"><span class="key-icon">⚡</span><div><strong>أسرع حل لإيجاد السرعة من ارتفاع:</strong> استخدم حفظ الطاقة مش معادلات الحركة. أسرع بكتير وأقل خطأ.</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div><strong>الشغل من رسم F-x:</strong> المساحة تحت المنحنى مباشرة. مثلث = ½ × قاعدة × ارتفاع، مستطيل = طول × عرض.</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div><strong>عند السؤال "أيهما أسرع":</strong> لو المسار بدون احتكاك، السرعة في الآخر واحدة بغض النظر عن شكل المسار (حفظ طاقة).</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div><strong>نقطة التوازن المستقر:</strong> عند الحد الأدنى لـ U(x)، أي dU/dx = 0 و d²U/dx² > 0.</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div><strong>إزالة اختيارات:</strong> الطاقة الحركية دايماً ≥ 0. لو الإجابة طاقة حركية سالبة → استبعدها فوراً.</div></div>
+    </div>
+
+    <div class="error-box" style="margin-top:20px">
+      <div class="error-title">❌ أشهر أخطاء الطلاب في الفصل الأول</div>
+      <div class="error-item">نسيان تحويل km/h إلى m/s (اقسم على 3.6)</div>
+      <div class="error-item">نسيان الإشارة في تسارع التباطؤ (لازم سالب)</div>
+      <div class="error-item">اختيار مرجع طاقة كامنة غلط - اختار دايماً أسهل نقطة</div>
+      <div class="error-item">في الحركة الدائرية: الخلط بين ω (rad/s) و f (Hz) → ω = 2πf</div>
+      <div class="error-item">في حفظ الطاقة مع احتكاك: نسيان إضافة شغل الاحتكاك (سالب دايماً)</div>
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET -->
+  <div id="ch1-cheat" class="tab-content">
+    <div class="cheat-sheet">
+      <div class="cheat-title">📋 Cheat Sheet - الفصل الأول</div>
+      <div class="cheat-grid">
+        <div class="cheat-item">
+          <div class="cheat-label">قانون نيوتن 2</div>
+          <div class="cheat-formula">ΣF = ma</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">سرعة خطية من زاوية</div>
+          <div class="cheat-formula">v = rω</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">تسارع مركزي</div>
+          <div class="cheat-formula">ac = v²/r = rω²</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">الشغل (قوة ثابتة)</div>
+          <div class="cheat-formula">W = F·d·cosθ</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">نظرية الشغل-طاقة</div>
+          <div class="cheat-formula">W = ΔK = ½mv₂²-½mv₁²</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">الطاقة الحركية</div>
+          <div class="cheat-formula">K = ½mv²</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">طاقة كامنة جذبية</div>
+          <div class="cheat-formula">U = mgh</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">حفظ الطاقة</div>
+          <div class="cheat-formula">K₁+U₁ = K₂+U₂</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">تدرج الطاقة</div>
+          <div class="cheat-formula">F = -dU/dx</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">مع احتكاك</div>
+          <div class="cheat-formula">Wext = ΔK + ΔU</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">الزاوية → راديان</div>
+          <div class="cheat-formula">ω = 2πf = 2π/T</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-label">g التقريبي</div>
+          <div class="cheat-formula">g ≈ 10 m/s² (أو 9.8)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="ch1-questions" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">❓ أسئلة تدريبية</div>
+      <div class="questions-grid">
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">1</div>
+          <div><div class="q-text">عربية كتلتها 2000 kg بتتحرك بسرعة 72 km/h. كام طاقة حركية عندها؟</div>
+          <div class="q-answer">v = 72/3.6 = 20 m/s &nbsp;|&nbsp; K = ½×2000×20² = 400,000 J = 400 kJ</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">2</div>
+          <div><div class="q-text">كرة وزنها 5N اتسقطت من ارتفاع 10m. كام سرعتها لحظة ما تلمس الأرض؟ (بدون احتكاك)</div>
+          <div class="q-answer">mgh = ½mv² → v = √(2gh) = √(2×10×10) = √200 ≈ 14.1 m/s</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">3</div>
+          <div><div class="q-text">جسم بيتحرك في دائرة نصف قطرها 2m بسرعة زاوية 5 rad/s. ما السرعة الخطية والتسارع المركزي؟</div>
+          <div class="q-answer">v = rω = 2×5 = 10 m/s &nbsp;|&nbsp; ac = rω² = 2×25 = 50 m/s²</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">4</div>
+          <div><div class="q-text">قوة F = 3x² (N) بتشتغل على جسم من x=1 إلى x=3. كام شغلها؟</div>
+          <div class="q-answer">W = ∫₁³ 3x² dx = [x³]₁³ = 27 - 1 = 26 J</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">5</div>
+          <div><div class="q-text">جسم كتلته 3 kg عند x=1m طاقته الكامنة U(x) = 8x² + 2x⁴. كام تسارعه؟</div>
+          <div class="q-answer">F = -dU/dx = -(16x + 8x³) عند x=1: F = -(16+8) = -24 N &nbsp;|&nbsp; a = F/m = -24/3 = -8 m/s²</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">6</div>
+          <div><div class="q-text">مروحة كهربائية بتدور بـ 3 rev/s وأُطفئت. وقفت بعد 18 ثانية. ما التسارع الزاوي؟ وكام لفة دارت؟</div>
+          <div class="q-answer">ωi = 3×2π = 6π rad/s, ωf = 0 &nbsp;|&nbsp; α = (0-6π)/18 = -π/3 rad/s² ≈ -1.047 rad/s² &nbsp;|&nbsp; θ = ωi·t + ½αt² = 6π(18) + ½(-π/3)(18²) = 108π - 54π = 54π rad = 27 laps</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">7</div>
+          <div><div class="q-text">ولد كتلته 30 kg انزلق من ارتفاع 3m ووصل بسرعة 5 m/s. كام شغل الاحتكاك؟</div>
+          <div class="q-answer">W_friction = ΔK + ΔU = (½×30×25 - 0) + (0 - 30×10×3) = 375 - 900 = -525 J</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">8</div>
+          <div><div class="q-text">في الحركة الدائرية المنتظمة، هل التسارع المماسي موجود؟</div>
+          <div class="q-answer">لا، التسارع المماسي = rα = 0 لأن α=0 في الحركة المنتظمة. الموجود فقط التسارع المركزي.</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">9</div>
+          <div><div class="q-text">نقطتان على قرص صلب يدور، A عند 5cm من المركز وB عند 10cm. الأنجولار سبيد لـ A وB ؟</div>
+          <div class="q-answer">متساويتان! في الجسم الصلب كل نقطة بيكون عندها نفس ω. بس السرعة الخطية مختلفة (vA=rAω ≠ vB=rBω)</div></div>
+        </div>
+
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">10</div>
+          <div><div class="q-text">اختار: رجل بيرفع جسم ببطء من الأرض لارتفاع h. الشغل اللي اشتغله = ؟</div>
+          <div class="q-answer">W = mgh (موجب لأن القوة والإزاحة في نفس الاتجاه - لأعلى)</div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======================== CH2 ======================== -->
+<div id="ch2" class="section" style="display:none">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">🔄</div>
+    الفصل الثاني: الحركة التوافقية البسيطة (SHM)
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch2','concepts')">📖 المفاهيم</button>
+    <button class="tab-btn" onclick="showTab('ch2','laws')">📐 القوانين</button>
+    <button class="tab-btn" onclick="showTab('ch2','examples')">✏️ أمثلة</button>
+    <button class="tab-btn" onclick="showTab('ch2','exam')">🔑 مفاتيح الامتحان</button>
+    <button class="tab-btn" onclick="showTab('ch2','cheat')">📋 Cheat Sheet</button>
+    <button class="tab-btn" onclick="showTab('ch2','questions')">❓ أسئلة</button>
+  </div>
+
+  <div id="ch2-concepts" class="tab-content active">
+    <div class="content-block">
+      <div class="block-title">💡 إيه هو SHM؟</div>
+      <div class="concept">
+        <div class="concept-title">الصورة الذهنية</div>
+        <p>
+          تخيل كرة بتتحرك في دائرة منتظمة وشغّلت مصباح عليها وشافت ظلها على حيط. الظل ده بيتحرك جيّ وراح - ده بالضبط SHM!
+        </p>
+        <p>
+          <span class="highlight">الشرط الجوهري لـ SHM:</span> القوة المرجعة بتكون متناسبة مع الإزاحة ومعاكسة لها:
+          <span class="highlight-gold">F = -kx</span> أو بشكل أعمق: <span class="highlight-gold">ẍ = -ω²x</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">📊 العلاقة بين x و v و a</div>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>الكمية</th>
+            <th>المعادلة</th>
+            <th>القيمة القصوى</th>
+            <th>عند x=0</th>
+            <th>عند x=±A</th>
+          </tr>
+          <tr>
+            <td>الإزاحة x</td>
+            <td style="direction:ltr">x = A cos(ωt + φ)</td>
+            <td>± A</td>
+            <td>0</td>
+            <td>± A</td>
+          </tr>
+          <tr>
+            <td>السرعة v</td>
+            <td style="direction:ltr">v = -Aω sin(ωt + φ)</td>
+            <td>± Aω</td>
+            <td><strong class="highlight-green">v_max = Aω</strong></td>
+            <td>v = 0</td>
+          </tr>
+          <tr>
+            <td>التسارع a</td>
+            <td style="direction:ltr">a = -Aω² cos(ωt + φ) = -ω²x</td>
+            <td>± Aω²</td>
+            <td>a = 0</td>
+            <td><strong class="highlight-orange">a_max = Aω²</strong></td>
+          </tr>
+        </table>
+      </div>
+      <div class="trick-box">
+        <div class="trick-title">⚡ أسهل طريقة تتذكر العلاقات</div>
+        <div class="trick-item">x ده cosine، v مشتقته -Aω·sine، a مشتقته -Aω²·cosine</div>
+        <div class="trick-item">السرعة أقصى ما تكون عند المنتصف (x=0) ← كل الطاقة حركية</div>
+        <div class="trick-item">التسارع أقصى ما يكون عند الأطراف (x=±A) ← كل الطاقة كامنة</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch2-laws" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">📐 قوانين SHM</div>
+
+      <div class="law-box">
+        <div class="law-title">📌 معادلة الإزاحة</div>
+        <div class="formula">x(t) = A cos(ωt + φ)</div>
+        <div class="formula-note">
+          A = السعة (amplitude) - أقصى إزاحة (m)<br>
+          ω = التردد الزاوي (rad/s)<br>
+          φ = زاوية الطور الابتدائي (rad)<br>
+          (ωt + φ) = زاوية الطور اللحظية
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 السرعة كدالة في الإزاحة</div>
+        <div class="formula">v = ±ω√(A² - x²)</div>
+        <div class="formula-note">مهم جداً! لما سيسألك إيجاد v عند إزاحة معينة بدون معرفة t</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 التردد الزاوي والزمن الدوري</div>
+        <div class="formula">ω = 2π/T = 2πf</div>
+        <div class="formula-note">T = الزمن الدوري (s) &nbsp;|&nbsp; f = التردد (Hz = 1/s)</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 المعادلة التفاضلية لـ SHM</div>
+        <div class="formula">ẍ = -ω²x &nbsp;←→&nbsp; d²x/dt² + ω²x = 0</div>
+        <div class="formula-note">⚠️ مهم جداً: لو استخرجت هذه المعادلة لأي نظام، يعني النظام يؤدي SHM والتردد الطبيعي = ω</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch2-examples" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">✏️ مثال مفصل</div>
+
+      <div class="example">
+        <div class="example-title">مثال: y = 12 cos(6πt + π/4) m</div>
+        <p style="margin-bottom:12px">المعطى: معادلة الحركة y = 12 cos(6πt + π/4) بالمتر والثانية.</p>
+
+        <div class="example-step">
+          <div class="step-label">أ) السعة</div>
+          A = <strong class="highlight">12 m</strong> (المعامل قبل cos)
+        </div>
+        <div class="example-step">
+          <div class="step-label">ب) التردد</div>
+          ω = 6π rad/s → f = ω/2π = 6π/2π = <strong class="highlight">3 Hz</strong>
+        </div>
+        <div class="example-step">
+          <div class="step-label">ج) الزمن الدوري</div>
+          T = 1/f = 1/3 = <strong class="highlight">0.333 s</strong>
+        </div>
+        <div class="example-step">
+          <div class="step-label">د) أقصى سرعة</div>
+          v_max = Aω = 12 × 6π = <strong class="highlight">72π ≈ 226 m/s</strong>
+        </div>
+        <div class="example-step">
+          <div class="step-label">ه) أقصى تسارع</div>
+          a_max = Aω² = 12 × (6π)² = 12 × 36π² ≈ <strong class="highlight">4263 m/s²</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch2-exam" class="tab-content">
+    <div class="exam-key">
+      <div class="exam-key-title">🔑 مفاتيح الامتحان - SHM</div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>لو أعطاك معادلة x=A cos(ωt+φ)، استخرج A وω وφ مباشرة من المعامل</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>v عند x معينة: استخدم v = ±ω√(A²-x²) مباشرة بدون تعويض في t</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>لو سألك "متى السرعة = السرعة القصوى": الجواب عند x=0 دايماً</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>الإشارة ± في السرعة: + لو الجسم رايح للأمام، - لو راجع</div></div>
+    </div>
+    <div class="error-box" style="margin-top:15px">
+      <div class="error-title">❌ أشهر أخطاء SHM</div>
+      <div class="error-item">الخلط بين f وω: ω = 2πf مش f نفسه</div>
+      <div class="error-item">استخدام a_max = Aω بدل Aω² (التسارع بيتربع ω مش بيضرب)</div>
+      <div class="error-item">نسيان إن v_max عند المنتصف لا عند الطرف</div>
+    </div>
+  </div>
+
+  <div id="ch2-cheat" class="tab-content">
+    <div class="cheat-sheet">
+      <div class="cheat-title">📋 Cheat Sheet - SHM</div>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-label">معادلة الحركة</div><div class="cheat-formula">x = A cos(ωt + φ)</div></div>
+        <div class="cheat-item"><div class="cheat-label">السرعة من x</div><div class="cheat-formula">v = ±ω√(A²-x²)</div></div>
+        <div class="cheat-item"><div class="cheat-label">أقصى سرعة</div><div class="cheat-formula">v_max = Aω (at x=0)</div></div>
+        <div class="cheat-item"><div class="cheat-label">أقصى تسارع</div><div class="cheat-formula">a_max = Aω² (at x=A)</div></div>
+        <div class="cheat-item"><div class="cheat-label">التردد الزاوي</div><div class="cheat-formula">ω = 2π/T = 2πf</div></div>
+        <div class="cheat-item"><div class="cheat-label">معادلة SHM</div><div class="cheat-formula">ẍ = -ω²x</div></div>
+        <div class="cheat-item"><div class="cheat-label">a اللحظية</div><div class="cheat-formula">a = -ω²x</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch2-questions" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">❓ أسئلة تدريبية - SHM</div>
+      <div class="questions-grid">
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">1</div>
+          <div><div class="q-text">إزاحة جسم: x = 0.5 cos(4t). ما السعة والتردد الزاوي والزمن الدوري؟</div>
+          <div class="q-answer">A=0.5m, ω=4 rad/s, T=2π/4=π/2≈1.57s, f=1/T=0.64 Hz</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">2</div>
+          <div><div class="q-text">نفس الجسم السابق، ما أقصى سرعة وأقصى تسارع؟</div>
+          <div class="q-answer">v_max = Aω = 0.5×4 = 2 m/s &nbsp;|&nbsp; a_max = Aω² = 0.5×16 = 8 m/s²</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">3</div>
+          <div><div class="q-text">ما سرعة الجسم السابق عند x = 0.3 m؟</div>
+          <div class="q-answer">v = ω√(A²-x²) = 4√(0.25-0.09) = 4√0.16 = 4×0.4 = 1.6 m/s</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">4</div>
+          <div><div class="q-text">الجسم عند الطور الابتدائي بيكون عند x=A أو x=0؟</div>
+          <div class="q-answer">لو φ=0: x(0) = A cos(0) = A → يبدأ من أقصى إزاحة. لو φ=π/2: x(0) = A cos(π/2) = 0 → يبدأ من المنتصف</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">5</div>
+          <div><div class="q-text">لو كانت معادلة جسم هي ẍ = -25x، ما التردد الزاوي والتردد؟</div>
+          <div class="q-answer">بمقارنة مع ẍ = -ω²x: ω²=25 → ω=5 rad/s → f=5/(2π)≈0.8 Hz, T=2π/5≈1.26s</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======================== CH3 ======================== -->
+<div id="ch3" class="section" style="display:none">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">🌀</div>
+    الفصل الثالث: نظام الكتلة والزنبرك (Mass-Spring System)
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch3','concepts')">📖 المفاهيم</button>
+    <button class="tab-btn" onclick="showTab('ch3','laws')">📐 القوانين</button>
+    <button class="tab-btn" onclick="showTab('ch3','exam')">🔑 امتحان + Cheat Sheet</button>
+    <button class="tab-btn" onclick="showTab('ch3','questions')">❓ أسئلة</button>
+  </div>
+
+  <div id="ch3-concepts" class="tab-content active">
+    <div class="content-block">
+      <div class="block-title">💡 قانون هوك - الفكرة الأساسية</div>
+      <div class="concept">
+        <div class="concept-title">إيه اللي بيحصل في الزنبرك؟</div>
+        <p>لما بتضغط الزنبرك أو بتمده، بينتج منه قوة بتحاول يرجع لشكله الأصلي (قوة مرجعة). القوة دي بتكون متناسبة مع مقدار الإزاحة x.</p>
+      </div>
+      <div class="law-box" style="margin-top:15px">
+        <div class="law-title">📌 قانون هوك</div>
+        <div class="formula">Fs = -kx</div>
+        <div class="formula-note">
+          k = ثابت الزنبرك (N/m) - بيعتمد على المادة والشكل<br>
+          x = الإزاحة من موضع التوازن<br>
+          الإشارة السالبة = القوة دايماً عكس الإزاحة (مرجعة)
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">🔌 الزنابرك: متسلسلة vs متوازية</div>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>الترتيب</th>
+            <th>الفكرة</th>
+            <th>المعادلة</th>
+            <th>keq مقارنةً بـ k</th>
+          </tr>
+          <tr>
+            <td>✅ متوازية (Parallel)</td>
+            <td>نفس الإزاحة، القوة بتتوزع</td>
+            <td style="direction:ltr" class="highlight">keq = k₁ + k₂</td>
+            <td>أكبر (أصلب)</td>
+          </tr>
+          <tr>
+            <td>🔗 متسلسلة (Series)</td>
+            <td>نفس القوة، الإزاحة بتتوزع</td>
+            <td style="direction:ltr" class="highlight">1/keq = 1/k₁ + 1/k₂</td>
+            <td>أصغر (أرن)</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">⚖️ البندول البسيط</div>
+      <div class="concept">
+        <div class="concept-title">لما يؤدي البندول SHM؟</div>
+        <p>البندول يؤدي SHM <span class="highlight">فقط عند زوايا صغيرة</span> (θ صغير جداً بحيث sin θ ≈ θ). عند ذلك:</p>
+      </div>
+      <div class="law-box">
+        <div class="law-title">📌 تردد البندول البسيط</div>
+        <div class="formula">ω₀ = √(g/L) &nbsp;|&nbsp; T = 2π√(L/g)</div>
+        <div class="formula-note">
+          L = طول الحبل (m) &nbsp;|&nbsp; g = 9.8 m/s²<br>
+          ⚠️ لاحظ: التردد مش بيعتمد على الكتلة ولا السعة!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch3-laws" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">📐 قوانين الفصل الثالث الكاملة</div>
+
+      <div class="law-box">
+        <div class="law-title">📌 قانون هوك (Hooke's Law)</div>
+        <div class="formula">Fs = -kx</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 شغل الزنبرك</div>
+        <div class="formula">W_spring = ½kxi² - ½kxf²</div>
+        <div class="formula-note">أو: W = ½k(xi² - xf²)</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 تردد Mass-Spring</div>
+        <div class="formula">ω₀ = √(k/m) &nbsp;|&nbsp; T₀ = 2π√(m/k)</div>
+        <div class="formula-note">T بيزيد لو m زادت، T بيقل لو k زادت</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 طاقة Mass-Spring System</div>
+        <div class="formula">K(t) = ½mω₀²A² sin²(ωt + φ)</div>
+        <div class="formula">U(t) = ½kx² = ½mω₀²A² cos²(ωt + φ)</div>
+        <div class="formula">E = K + U = ½kA² = ½mω₀²A² = ثابت</div>
+        <div class="formula-note">الطاقة الكلية تعتمد على A² فقط</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 البندول البسيط</div>
+        <div class="formula">ω₀ = √(g/L) &nbsp;|&nbsp; T = 2π√(L/g)</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch3-exam" class="tab-content">
+    <div class="exam-key">
+      <div class="exam-key-title">🔑 مفاتيح امتحان الفصل الثالث</div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>زنابرك متسلسلة = الـ keq أصغر من أصغر زنبرك (1/keq = 1/k1 + 1/k2). متوازية = بتجمع.</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>E_total = ½kA² ← الطاقة مش بتتغير! لو وجدت v عند x=0: E = ½mv² → A = v/ω</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>البندول: T ما بيتعلقش بالكتلة ولا السعة. بس بـ L وg فقط.</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>لو الجسم وقف موقتاً (v=0) → كل الطاقة كامنة: ½kA² = ½kx² → x = A (ده الطرف)</div></div>
+    </div>
+    <div class="cheat-sheet" style="margin-top:20px">
+      <div class="cheat-title">📋 Cheat Sheet - Mass-Spring</div>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-label">قانون هوك</div><div class="cheat-formula">F = -kx</div></div>
+        <div class="cheat-item"><div class="cheat-label">تردد Zنبرك</div><div class="cheat-formula">ω₀ = √(k/m)</div></div>
+        <div class="cheat-item"><div class="cheat-label">زمن دوري زنبرك</div><div class="cheat-formula">T = 2π√(m/k)</div></div>
+        <div class="cheat-item"><div class="cheat-label">طاقة زنبرك</div><div class="cheat-formula">U = ½kx²</div></div>
+        <div class="cheat-item"><div class="cheat-label">طاقة كلية</div><div class="cheat-formula">E = ½kA²</div></div>
+        <div class="cheat-item"><div class="cheat-label">تردد بندول</div><div class="cheat-formula">ω₀ = √(g/L)</div></div>
+        <div class="cheat-item"><div class="cheat-label">زمن بندول</div><div class="cheat-formula">T = 2π√(L/g)</div></div>
+        <div class="cheat-item"><div class="cheat-label">متوازية</div><div class="cheat-formula">keq = k₁+k₂</div></div>
+        <div class="cheat-item"><div class="cheat-label">متسلسلة</div><div class="cheat-formula">1/keq = 1/k₁+1/k₂</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch3-questions" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">❓ أسئلة الفصل الثالث</div>
+      <div class="questions-grid">
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">1</div>
+          <div><div class="q-text">زنبرك k=100 N/m متصل بكتلة 0.5 kg. ما التردد الزاوي والزمن الدوري؟</div>
+          <div class="q-answer">ω = √(k/m) = √(100/0.5) = √200 ≈ 14.1 rad/s &nbsp;|&nbsp; T = 2π/ω ≈ 0.445 s</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">2</div>
+          <div><div class="q-text">نفس الزنبرك، الكتلة اتسحبت 10cm وأُفرج عنها. ما أقصى سرعة وأقصى تسارع؟</div>
+          <div class="q-answer">v_max = Aω = 0.1×14.1 = 1.41 m/s &nbsp;|&nbsp; a_max = Aω² = 0.1×200 = 20 m/s²</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">3</div>
+          <div><div class="q-text">زنبركان k₁=200 N/m وk₂=300 N/m متوازيان. ما keq؟</div>
+          <div class="q-answer">keq = k₁ + k₂ = 200 + 300 = 500 N/m</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">4</div>
+          <div><div class="q-text">نفس الزنبركين السابقين متسلسلان. ما keq؟</div>
+          <div class="q-answer">1/keq = 1/200 + 1/300 = 3/600 + 2/600 = 5/600 → keq = 120 N/m</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">5</div>
+          <div><div class="q-text">بندول طوله 1m. ما زمنه الدوري؟ (g=9.8)</div>
+          <div class="q-answer">T = 2π√(L/g) = 2π√(1/9.8) = 2π/3.13 ≈ 2.007 s (تقريباً 2 ثانية)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======================== CH4 ======================== -->
+<div id="ch4" class="section" style="display:none">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📉</div>
+    الفصل الرابع: الاهتزاز المخمد (Damped Oscillation)
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch4','concepts')">📖 المفاهيم</button>
+    <button class="tab-btn" onclick="showTab('ch4','laws')">📐 القوانين</button>
+    <button class="tab-btn" onclick="showTab('ch4','exam')">🔑 امتحان + Cheat Sheet</button>
+    <button class="tab-btn" onclick="showTab('ch4','questions')">❓ أسئلة</button>
+  </div>
+
+  <div id="ch4-concepts" class="tab-content active">
+    <div class="content-block">
+      <div class="block-title">💡 الفكرة الأساسية</div>
+      <div class="concept">
+        <div class="concept-title">ليه الحياة الواقعية مختلفة عن SHM النظري؟</div>
+        <p>
+          في الحياة الواقعية، الاهتزاز بيفقد طاقة تدريجياً بسبب الاحتكاك. السيارة اللي بتعدي على مطب بيقل اهتزازها تدريجياً. ده هو التخميد.
+        </p>
+        <p>
+          قوة التخميد: <span class="highlight-gold">f = -bẋ</span> (متناسبة مع السرعة ومعاكسة لها)
+        </p>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">📊 الثلاث حالات للتخميد</div>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>الحالة</th>
+            <th>الشرط</th>
+            <th>الشكل</th>
+            <th>التطبيق</th>
+          </tr>
+          <tr>
+            <td><span class="highlight-green">Under-damped</span></td>
+            <td style="direction:ltr">ω₀² > α²</td>
+            <td>اهتزاز متناقص تدريجياً</td>
+            <td>ساعة البندول، الآلات الموسيقية</td>
+          </tr>
+          <tr>
+            <td><span class="highlight-gold">Critically Damped</span></td>
+            <td style="direction:ltr">ω₀² = α²</td>
+            <td>يرجع للتوازن بأسرع وقت بدون اهتزاز</td>
+            <td>فاصل الباب، ممتصات الصدمات</td>
+          </tr>
+          <tr>
+            <td><span class="highlight-orange">Over-damped</span></td>
+            <td style="direction:ltr">ω₀² < α²</td>
+            <td>يرجع ببطء شديد بدون اهتزاز</td>
+            <td>الأبواب الثقيلة جداً</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch4-laws" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">📐 قوانين التخميد</div>
+
+      <div class="law-box">
+        <div class="law-title">📌 معادلة الحركة المخمدة</div>
+        <div class="formula">mẍ = -kx - bẋ</div>
+        <div class="formula">ẍ = -ω₀²x - 2αẋ</div>
+        <div class="formula-note">
+          b = معامل التخميد (N·s/m) &nbsp;|&nbsp;
+          α = b/(2m) = معامل الاضمحلال &nbsp;|&nbsp;
+          ω₀ = √(k/m) = التردد الطبيعي
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 حل Under-damped (ω₀² > α²)</div>
+        <div class="formula">x(t) = Ae^(-αt) cos(ωd·t + φ)</div>
+        <div class="formula">ωd = √(ω₀² - α²)</div>
+        <div class="formula-note">
+          Ae^(-αt) = السعة المتناقصة مع الزمن<br>
+          ωd = التردد الزاوي المخمد (أقل من ω₀)<br>
+          Td > T₀ (الزمن الدوري المخمد أطول من الطبيعي)
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 اللوغاريتم التناقصي (Logarithmic Decrement)</div>
+        <div class="formula">δ = ln(Aₙ/Aₙ₊₁) = α·Td = b·Td/(2m)</div>
+        <div class="formula-note">Aₙ و Aₙ₊₁ = سعتان متتاليتان &nbsp;|&nbsp; Td = الزمن الدوري المخمد</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 Critical Damping (ω₀² = α²)</div>
+        <div class="formula">x(t) = A₀e^(-αt)(1 + Ct)</div>
+        <div class="formula-note">يرجع للتوازن في أسرع وقت ممكن</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch4-exam" class="tab-content">
+    <div class="exam-key">
+      <div class="exam-key-title">🔑 مفاتيح امتحان الفصل الرابع</div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>لتحديد نوع التخميد: احسب ω₀² وα² وقارن. ω₀² > α² → Under, = → Critical, > → Over</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>ωd دايماً أقل من ω₀ في الـ Under-damped. Td دايماً أكبر من T₀.</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>لوغاريتم تناقصي: δ = αTd. لو بيسألك "كام وقت تنخفض السعة لـ 0.37A₀": t = 1/α</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>أقصى استخدام عملي = Critical Damping. لأنه أسرع رجوع للتوازن بدون اهتزاز.</div></div>
+    </div>
+    <div class="cheat-sheet" style="margin-top:20px">
+      <div class="cheat-title">📋 Cheat Sheet - Damped Oscillation</div>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-label">معادلة الحركة</div><div class="cheat-formula">ẍ+2αẋ+ω₀²x=0</div></div>
+        <div class="cheat-item"><div class="cheat-label">معامل الاضمحلال</div><div class="cheat-formula">α = b/(2m)</div></div>
+        <div class="cheat-item"><div class="cheat-label">Under-damped x(t)</div><div class="cheat-formula">x = Ae^(-αt)cos(ωd·t+φ)</div></div>
+        <div class="cheat-item"><div class="cheat-label">التردد المخمد</div><div class="cheat-formula">ωd = √(ω₀²-α²)</div></div>
+        <div class="cheat-item"><div class="cheat-label">شرط Under</div><div class="cheat-formula">ω₀² > α²</div></div>
+        <div class="cheat-item"><div class="cheat-label">شرط Critical</div><div class="cheat-formula">ω₀² = α²</div></div>
+        <div class="cheat-item"><div class="cheat-label">لوغاريتم تناقصي</div><div class="cheat-formula">δ = αTd</div></div>
+        <div class="cheat-item"><div class="cheat-label">نسبة سعتين متتاليتين</div><div class="cheat-formula">Aₙ/Aₙ₊₁ = e^(αTd)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch4-questions" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">❓ أسئلة الفصل الرابع</div>
+      <div class="questions-grid">
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">1</div>
+          <div><div class="q-text">معادلة جسم: 4ẍ + bẋ + 32x = 0. ما قيم b للحالات الثلاثة؟</div>
+          <div class="q-answer">ω₀² = 32/4 = 8 rad²/s². α = b/(2×4) = b/8. <br>Under: α² < 8 → (b/8)² < 8 → b < 16√2 ≈ 22.6 N·s/m<br>Critical: b = 22.6 N·s/m<br>Over: b > 22.6 N·s/m</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">2</div>
+          <div><div class="q-text">جسم: x = 9e^(-0.6t)cos(4πt) cm. ما السعة عند t=2s؟</div>
+          <div class="q-answer">A(t) = 9e^(-0.6t) عند t=2: A = 9e^(-1.2) = 9×0.301 ≈ 2.71 cm</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">3</div>
+          <div><div class="q-text">ليه Critical Damping مهم في التطبيق العملي؟</div>
+          <div class="q-answer">لأنه بيرجع الجسم لموضع التوازن في أسرع وقت ممكن بدون اهتزاز. مثال: ممتصات الصدمات في السيارات وفاصل الباب الهيدروليكي.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======================== CH5 ======================== -->
+<div id="ch5" class="section" style="display:none">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📡</div>
+    الفصل الخامس: الاهتزاز القسري والرنين
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch5','concepts')">📖 المفاهيم</button>
+    <button class="tab-btn" onclick="showTab('ch5','laws')">📐 القوانين</button>
+    <button class="tab-btn" onclick="showTab('ch5','exam')">🔑 امتحان + Cheat Sheet</button>
+  </div>
+
+  <div id="ch5-concepts" class="tab-content active">
+    <div class="content-block">
+      <div class="block-title">💡 الفكرة الأساسية: إيه هو الرنين؟</div>
+      <div class="concept">
+        <div class="concept-title">مثال من الحياة</div>
+        <p>
+          لما بتدفع أرجوحة بتضربها في التوقيت الصح، بتكبر بأقصى سرعة. ده هو الرنين: <span class="highlight">لما تردد القوة الخارجية = التردد الطبيعي للنظام</span>، السعة بتوصل لأقصى قيمتها.
+        </p>
+      </div>
+      <div class="concept" style="margin-top:15px">
+        <div class="concept-title">الحل = حلّين!</div>
+        <p>
+          <span class="highlight">الحل الكامل = Transient Solution + Steady State Solution</span><br>
+          الـ Transient بيضمحل مع الزمن. اللي يفضل هو الـ Steady State.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch5-laws" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">📐 قوانين الاهتزاز القسري</div>
+
+      <div class="law-box">
+        <div class="law-title">📌 السعة في الحل المستقر</div>
+        <div class="formula">A = F₀/m / √[(ω₀²-Ω²)² + (2αΩ)²]</div>
+        <div class="formula-note">
+          F₀ = سعة القوة (N) &nbsp;|&nbsp;
+          Ω = تردد القوة الخارجية &nbsp;|&nbsp;
+          ω₀ = التردد الطبيعي
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 زاوية الطور</div>
+        <div class="formula">tan(Φ) = 2αΩ / (ω₀² - Ω²)</div>
+        <div class="formula-note">Φ = زاوية التأخر بين القوة والاستجابة</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 رنين الإزاحة (Displacement Resonance)</div>
+        <div class="formula">Ω_A = √(ω₀² - 2α²)</div>
+        <div class="formula">A_max = (F₀/m) / [2α√(ω₀²-α²)]</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 رنين السرعة (Velocity Resonance)</div>
+        <div class="formula">Ω_v = ω₀ (السرعة بتوصل لأقصاها لما Ω = ω₀)</div>
+        <div class="formula">v_max = F₀/(2αm) = F₀/r</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch5-exam" class="tab-content">
+    <div class="exam-key">
+      <div class="exam-key-title">🔑 مفاتيح امتحان الفصل الخامس</div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>رنين السرعة عند Ω = ω₀، لكن رنين الإزاحة عند Ω = √(ω₀²-2α²) وده أقل من ω₀</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>لما Ω→0: A = F₀/k (السعة = القوة الستاتيكية)</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>لما Ω→∞: A→0 (الجسم ما بيتحركش)</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>التخميد الأقل = ذروة رنين أحد وأعلى</div></div>
+    </div>
+    <div class="cheat-sheet" style="margin-top:20px">
+      <div class="cheat-title">📋 Cheat Sheet - Forced Oscillation</div>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-label">السعة المستقرة</div><div class="cheat-formula">A = F₀/m / √[(...)]</div></div>
+        <div class="cheat-item"><div class="cheat-label">رنين الإزاحة</div><div class="cheat-formula">Ω_A = √(ω₀²-2α²)</div></div>
+        <div class="cheat-item"><div class="cheat-label">رنين السرعة</div><div class="cheat-formula">Ω_v = ω₀</div></div>
+        <div class="cheat-item"><div class="cheat-label">v_max عند الرنين</div><div class="cheat-formula">v₀(max) = F₀/(2αm)</div></div>
+        <div class="cheat-item"><div class="cheat-label">عند Ω=0</div><div class="cheat-formula">A = F₀/k</div></div>
+        <div class="cheat-item"><div class="cheat-label">زاوية الطور</div><div class="cheat-formula">tanΦ = 2αΩ/(ω₀²-Ω²)</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======================== CH7 ======================== -->
+<div id="ch7" class="section" style="display:none">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">〰️</div>
+    الفصل السابع: حركة الموجات
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch7','concepts')">📖 المفاهيم</button>
+    <button class="tab-btn" onclick="showTab('ch7','laws')">📐 القوانين</button>
+    <button class="tab-btn" onclick="showTab('ch7','exam')">🔑 امتحان + Cheat Sheet</button>
+    <button class="tab-btn" onclick="showTab('ch7','questions')">❓ أسئلة</button>
+  </div>
+
+  <div id="ch7-concepts" class="tab-content active">
+    <div class="content-block">
+      <div class="block-title">💡 أنواع الموجات</div>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>النوع</th>
+            <th>الوصف</th>
+            <th>مثال</th>
+          </tr>
+          <tr>
+            <td><span class="highlight">موجة عرضية (Transverse)</span></td>
+            <td>الاهتزاز عمودي على الانتشار</td>
+            <td>الضوء، موجات الوتر</td>
+          </tr>
+          <tr>
+            <td><span class="highlight-orange">موجة طولية (Longitudinal)</span></td>
+            <td>الاهتزاز موازٍ للانتشار</td>
+            <td>الصوت، موجات الزنبرك</td>
+          </tr>
+        </table>
+      </div>
+      <div class="concept" style="margin-top:15px">
+        <div class="concept-title">قاعدة مهمة</div>
+        <p>
+          في الموجات: <span class="highlight">الطاقة بتتنقل، المادة لا.</span> الجزيء بيتذبذب في مكانه، الطاقة هي اللي بتنتشر.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch7-laws" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">📐 قوانين الموجات</div>
+
+      <div class="law-box">
+        <div class="law-title">📌 معادلة الموجة البسيطة</div>
+        <div class="formula">y(x,t) = A cos(ωt - kx) &nbsp;← انتشار في +x</div>
+        <div class="formula">y(x,t) = A cos(ωt + kx) &nbsp;← انتشار في -x</div>
+        <div class="formula-note">
+          A = السعة (m) &nbsp;|&nbsp;
+          ω = التردد الزاوي (rad/s) &nbsp;|&nbsp;
+          k = ثابت الانتشار (1/m)<br>
+          (ωt - kx) = الطور
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 العلاقات الأساسية</div>
+        <div class="formula">k = 2π/λ &nbsp;|&nbsp; ω = 2πf = 2π/T</div>
+        <div class="formula">v = λf = ω/k</div>
+        <div class="formula-note">v = سرعة الطور (سرعة انتشار الموجة)</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 المعادلة التفاضلية للموجة</div>
+        <div class="formula">∂²y/∂x² = (1/v²) × ∂²y/∂t²</div>
+        <div class="formula-note">أي دالة تحقق هذه المعادلة هي موجة بسرعة v</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 سرعة الموجة في وتر مشدود</div>
+        <div class="formula">v = √(T/μ)</div>
+        <div class="formula-note">T = شد الوتر (N) &nbsp;|&nbsp; μ = الكتلة لكل وحدة طول (kg/m)</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch7-exam" class="tab-content">
+    <div class="exam-key">
+      <div class="exam-key-title">🔑 مفاتيح الفصل السابع</div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>من المعادلة y = A cos(ωt - kx): استخرج A, ω, k مباشرة. بعدين f=ω/2π، λ=2π/k، v=ω/k</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>سرعة الجزيء ≠ سرعة الموجة! سرعة الجزيء = ∂y/∂t = Aω sin(ωt-kx)</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>لو الشد T اتضاعف: v بتتضاعف بـ √2 مش 2</div></div>
+    </div>
+    <div class="cheat-sheet" style="margin-top:20px">
+      <div class="cheat-title">📋 Cheat Sheet - Wave Motion</div>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-label">معادلة الموجة (+x)</div><div class="cheat-formula">y = A cos(ωt - kx)</div></div>
+        <div class="cheat-item"><div class="cheat-label">ثابت الانتشار</div><div class="cheat-formula">k = 2π/λ</div></div>
+        <div class="cheat-item"><div class="cheat-label">سرعة الطور</div><div class="cheat-formula">v = ω/k = λf</div></div>
+        <div class="cheat-item"><div class="cheat-label">سرعة في وتر</div><div class="cheat-formula">v = √(T/μ)</div></div>
+        <div class="cheat-item"><div class="cheat-label">معادلة تفاضلية</div><div class="cheat-formula">∂²y/∂x² = (1/v²)∂²y/∂t²</div></div>
+        <div class="cheat-item"><div class="cheat-label">فرق طور vs مسافة</div><div class="cheat-formula">δ = (2π/λ)·Δx</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch7-questions" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">❓ أسئلة الفصل السابع</div>
+      <div class="questions-grid">
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">1</div>
+          <div><div class="q-text">موجة: y = 5 cos(2t - x). أوجد λ و f و v.</div>
+          <div class="q-answer">k=1 rad/m → λ=2π/k=2π≈6.28m &nbsp;|&nbsp; ω=2 rad/s → f=ω/2π=1/π≈0.32 Hz &nbsp;|&nbsp; v=ω/k=2/1=2 m/s</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">2</div>
+          <div><div class="q-text">أقصى سرعة لجزيء في الموجة السابقة؟</div>
+          <div class="q-answer">v_particle_max = Aω = 5×2 = 10 m/s (عكس مع سرعة الموجة 2 m/s)</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">3</div>
+          <div><div class="q-text">وتر كتلته الخطية μ=0.02 kg/m تحت شد T=200N. ما سرعة الموجة فيه؟</div>
+          <div class="q-answer">v = √(T/μ) = √(200/0.02) = √10000 = 100 m/s</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======================== CH9 ======================== -->
+<div id="ch9" class="section" style="display:none">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">🌊</div>
+    الفصل التاسع: انعكاس الموجات والتداخل
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch9','concepts')">📖 المفاهيم</button>
+    <button class="tab-btn" onclick="showTab('ch9','laws')">📐 القوانين</button>
+    <button class="tab-btn" onclick="showTab('ch9','exam')">🔑 امتحان + Cheat Sheet</button>
+    <button class="tab-btn" onclick="showTab('ch9','questions')">❓ أسئلة</button>
+  </div>
+
+  <div id="ch9-concepts" class="tab-content active">
+    <div class="content-block">
+      <div class="block-title">💡 الموجات الساكنة (Standing Waves)</div>
+      <div class="concept">
+        <div class="concept-title">إزاي بتتكون؟</div>
+        <p>لما موجة ساقطة بتنعكس من حاجة صلبة وبترجع، الموجتان بتتداخلان وبتعملان نمطاً ثابتاً مكاناً. النقاط اللي مابتتحركش = Nodes، النقاط اللي بتتحرك بأقصى سعة = Antinodes.</p>
+      </div>
+      <div class="concept" style="margin-top:15px">
+        <div class="concept-title">الانعكاس من طرف صلب vs طرف حر</div>
+        <p>
+          <span class="highlight-orange">طرف صلب (Hard Boundary):</span> الموجة بتنعكس مع قلب الطور 180° (الموجة بتتقلب).
+          <br><span class="highlight-green">طرف حر (Soft Boundary):</span> بتنعكس بدون قلب الطور.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-title">💡 الدقات (Beats)</div>
+      <div class="concept">
+        <div class="concept-title">إيه هي الدقات؟</div>
+        <p>لما موجتان بترددات متقاربة بتتداخلا، بينتج صوت بيزيد وبيقل. التردد ده = fBeat = |f₁ - f₂|</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch9-laws" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">📐 قوانين الفصل التاسع</div>
+
+      <div class="law-box">
+        <div class="law-title">📌 معادلة الموجة الساكنة</div>
+        <div class="formula">y = 2A sin(kx) cos(ωt)</div>
+        <div class="formula-note">Nodes عند: x = mλ/2 &nbsp;|&nbsp; Antinodes عند: x = (m+½)λ/2</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 الوتر المشدود (النغمات التوافقية)</div>
+        <div class="formula">λₙ = 2L/n &nbsp;|&nbsp; fₙ = n×f₁ = (n/2L)√(T/μ)</div>
+        <div class="formula-note">n = 1, 2, 3, ... &nbsp;|&nbsp; n=1: النغمة الأساسية (Fundamental)</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 الدقات (Beats)</div>
+        <div class="formula">f_Beat = |f₁ - f₂| &nbsp;|&nbsp; T_Beat = 1/f_Beat</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 تداخل الضوء - Young's Double Slit</div>
+        <div class="formula">Δ = d sin θ ≈ yd/L</div>
+        <div class="formula">Bright: Δ = mλ → y = mλL/d</div>
+        <div class="formula">Dark: Δ = (m+½)λ → y = (m+½)λL/d</div>
+        <div class="formula-note">d = المسافة بين الشقين &nbsp;|&nbsp; L = المسافة للشاشة &nbsp;|&nbsp; فرق هدبين = ΔY = λL/d</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 الأغشية الرقيقة (Case I: n₁ < n₂ > n₃)</div>
+        <div class="formula">Bright: 2nt cos r = (m+½)λ</div>
+        <div class="formula">Dark: 2nt cos r = mλ</div>
+        <div class="formula-note">عند السقوط العمودي (r=0): cos r = 1</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 حلقات نيوتن (Newton's Rings)</div>
+        <div class="formula">Dark rings: rₘ = √(mλR/n)</div>
+        <div class="formula">Bright rings: rₘ = √((m+½)λR/n)</div>
+        <div class="formula-note">R = نصف قطر التقوس &nbsp;|&nbsp; n = معامل انكسار السائل بين العدستين</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch9-exam" class="tab-content">
+    <div class="exam-key">
+      <div class="exam-key-title">🔑 مفاتيح الفصل التاسع</div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>في Young: لو السؤال عن "فرق هدبين" مش محتاج تحسب y لكل واحدة: ΔY = λL/d مباشرة</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>حلقات نيوتن: الحلقة المركزية دايماً مظلمة (Dark) لأن m=0</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>في الأغشية الرقيقة: لازم تحدد Case I أو II الأول (هل في قلب طور واحد ولا اتنين)</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>الانعكاس من وسط أكثف: قلب طور 180° (يضيف λ/2 لفرق المسار)</div></div>
+    </div>
+    <div class="error-box" style="margin-top:15px">
+      <div class="error-title">❌ أشهر أخطاء في التداخل</div>
+      <div class="error-item">الخلط بين الهدب المضيء رقم 5 (m=4 أو m=5 حسب الحساب من 0)</div>
+      <div class="error-item">نسيان تأثير انعكاس الطور في حساب فرق المسار الفعلي</div>
+      <div class="error-item">في Newton's rings: الهدبة المضيئة رقم 10 → m=9 مش m=10</div>
+    </div>
+    <div class="cheat-sheet" style="margin-top:20px">
+      <div class="cheat-title">📋 Cheat Sheet - التداخل</div>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-label">Young - مضيء</div><div class="cheat-formula">y = mλL/d</div></div>
+        <div class="cheat-item"><div class="cheat-label">Young - مظلم</div><div class="cheat-formula">y = (m+½)λL/d</div></div>
+        <div class="cheat-item"><div class="cheat-label">فرق الهدب</div><div class="cheat-formula">ΔY = λL/d</div></div>
+        <div class="cheat-item"><div class="cheat-label">غشاء رقيق مضيء (I)</div><div class="cheat-formula">2nt = (m+½)λ</div></div>
+        <div class="cheat-item"><div class="cheat-label">غشاء رقيق مظلم (I)</div><div class="cheat-formula">2nt = mλ</div></div>
+        <div class="cheat-item"><div class="cheat-label">Newton's Rings - مظلم</div><div class="cheat-formula">rₘ = √(mλR/n)</div></div>
+        <div class="cheat-item"><div class="cheat-label">Beats</div><div class="cheat-formula">f_beat = |f₁-f₂|</div></div>
+        <div class="cheat-item"><div class="cheat-label">تردد التوافقي n</div><div class="cheat-formula">fₙ = n·f₁</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch9-questions" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">❓ أسئلة الفصل التاسع</div>
+      <div class="questions-grid">
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">1</div>
+          <div><div class="q-text">في تجربة يونج: d=0.2mm، L=1m، λ=600nm. ما فرق المسافة بين هدبتين متجاورتين؟</div>
+          <div class="q-answer">ΔY = λL/d = (600×10⁻⁹×1)/(0.2×10⁻³) = 3×10⁻³ m = 3 mm</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">2</div>
+          <div><div class="q-text">حلقات نيوتن في الهواء، λ=550nm، R=1m. ما نصف قطر الحلقة المظلمة العاشرة؟</div>
+          <div class="q-answer">r₁₀ = √(10×550×10⁻⁹×1) = √(5.5×10⁻⁶) ≈ 2.35×10⁻³ m = 2.35 mm</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">3</div>
+          <div><div class="q-text">آلتان موسيقيتان ترددهما 440 Hz و436 Hz. كم دقة في الثانية؟</div>
+          <div class="q-answer">f_beat = |440 - 436| = 4 دقات/ثانية</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">4</div>
+          <div><div class="q-text">وتر مشدود طوله 0.5m. ما أطوال الموجات للنغمتين الأولى والثانية؟</div>
+          <div class="q-answer">n=1: λ₁ = 2L/1 = 1m &nbsp;|&nbsp; n=2: λ₂ = 2L/2 = 0.5m</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======================== CH10 ======================== -->
+<div id="ch10" class="section" style="display:none">
+<div class="container">
+  <div class="section-title">
+    <div class="icon">💡</div>
+    الفصل العاشر: حيود الضوء (Wave Diffraction)
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('ch10','concepts')">📖 المفاهيم</button>
+    <button class="tab-btn" onclick="showTab('ch10','laws')">📐 القوانين</button>
+    <button class="tab-btn" onclick="showTab('ch10','exam')">🔑 امتحان + Cheat Sheet</button>
+    <button class="tab-btn" onclick="showTab('ch10','questions')">❓ أسئلة</button>
+  </div>
+
+  <div id="ch10-concepts" class="tab-content active">
+    <div class="content-block">
+      <div class="block-title">💡 إيه هو الحيود؟</div>
+      <div class="concept">
+        <div class="concept-title">الفكرة البسيطة</div>
+        <p>
+          الحيود هو <span class="highlight">انحراف الضوء عن مساره المستقيم لما بيعدي بجانب حاجة أو من خلال شق</span>. ده بيثبت إن الضوء موجة.
+        </p>
+      </div>
+      <div class="concept" style="margin-top:15px">
+        <div class="concept-title">مبدأ هيجنز (Huygens' Principle)</div>
+        <p>كل نقطة على جبهة الموجة تعتبر مصدراً جديداً لموجات دائرية. الجبهة الجديدة هي المحيط المشترك لكل هذه الموجيلات.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch10-laws" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">📐 قوانين الحيود</div>
+
+      <div class="law-box">
+        <div class="law-title">📌 حيود الشق الفردي - الشروط المظلمة</div>
+        <div class="formula">a sin θ_dark = mλ &nbsp; (m = 1, 2, 3, ...)</div>
+        <div class="formula-note">a = عرض الشق &nbsp;|&nbsp; لاحظ: m=0 ده مش مظلم ده المركز المضيء!</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 عرض الهدبة المركزية</div>
+        <div class="formula">W = 2λL/a</div>
+        <div class="formula-note">L = المسافة للشاشة &nbsp;|&nbsp; لما a بيصغر → W بيكبر (الحيود أوضح)</div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 شبكة الحيود (Diffraction Grating)</div>
+        <div class="formula">d sin θ_bright = mλ &nbsp; (m = 0, ±1, ±2, ...)</div>
+        <div class="formula-note">
+          d = المسافة بين خطين متجاورين = 1/(عدد الخطوط في cm) × 0.01
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-title">📌 حد رايلي للتفريق (Rayleigh's Criterion)</div>
+        <div class="formula">θ_min = λ/a (شق)&nbsp; أو &nbsp; θ_min = 1.22λ/D (فتحة دائرية)</div>
+        <div class="formula-note">لو الزاوية بين مصدرين > θ_min → بنقدر نفرق بينهما</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch10-exam" class="tab-content">
+    <div class="exam-key">
+      <div class="exam-key-title">🔑 مفاتيح الفصل العاشر</div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>في الشق الفردي: الهدبة المظلمة m=1 هي أقرب هدبة للمركز. المركز نفسه مضيء دايماً.</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>شبكة الحيود: لتحديد عدد أقصى الهدب → m_max = d/λ (أصغر عدد صحيح)</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>عرض الشق ↓ → حيود ↑ (هدبة مركزية أعرض)</div></div>
+      <div class="key-item"><span class="key-icon">⚡</span><div>حد رايلي: للعين D=2mm → θ_min = 1.22×λ/D</div></div>
+    </div>
+    <div class="cheat-sheet" style="margin-top:20px">
+      <div class="cheat-title">📋 Cheat Sheet - الحيود</div>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-label">شق فردي - مظلم</div><div class="cheat-formula">a sinθ = mλ, m=1,2,3</div></div>
+        <div class="cheat-item"><div class="cheat-label">عرض الهدبة المركزية</div><div class="cheat-formula">W = 2λL/a</div></div>
+        <div class="cheat-item"><div class="cheat-label">شبكة حيود</div><div class="cheat-formula">d sinθ = mλ</div></div>
+        <div class="cheat-item"><div class="cheat-label">حد رايلي - شق</div><div class="cheat-formula">θ_min = λ/a</div></div>
+        <div class="cheat-item"><div class="cheat-label">حد رايلي - دائرة</div><div class="cheat-formula">θ_min = 1.22λ/D</div></div>
+        <div class="cheat-item"><div class="cheat-label">أقصى عدد هدب</div><div class="cheat-formula">m_max = floor(d/λ)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch10-questions" class="tab-content">
+    <div class="content-block">
+      <div class="block-title">❓ أسئلة الفصل العاشر</div>
+      <div class="questions-grid">
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">1</div>
+          <div><div class="q-text">شق عرضه 0.55mm، λ=589nm، L=2.06m. ما عرض الهدبة المركزية؟</div>
+          <div class="q-answer">W = 2λL/a = 2×589×10⁻⁹×2.06 / (0.55×10⁻³) = 4.41 mm</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">2</div>
+          <div><div class="q-text">شبكة حيود 5000 خط/cm، λ=632.8nm. ما زاوية الهدبة m=1؟</div>
+          <div class="q-answer">d = 1/5000 cm = 2×10⁻⁶ m &nbsp;|&nbsp; sin θ = mλ/d = 632.8×10⁻⁹/2×10⁻⁶ = 0.3164 → θ = 18.4°</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">3</div>
+          <div><div class="q-text">ليه الحيود بيثبت إن الضوء موجة وليس جسيمات؟</div>
+          <div class="q-answer">لو الضوء جسيمات كان هيعدي في خط مستقيم. لكنه بينحرف لما بيعدي بجانب حاجة أو من شق ضيق، وده خاصية حصرية للموجات.</div></div>
+        </div>
+        <div class="question-item" onclick="this.classList.toggle('open')">
+          <div class="q-num">4</div>
+          <div><div class="q-text">عين بحدقة 2mm، λ=500nm. ما أقل فرق زاوي ممكن تفرقه؟</div>
+          <div class="q-answer">θ_min = 1.22λ/D = 1.22×500×10⁻⁹ / (2×10⁻³) = 3.05×10⁻⁴ rad</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer style="background: var(--bg2); border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--text2); font-size: 0.88rem; margin-top: 20px;">
+  <div class="container">
+    <p>🎓 كورس فيزياء الهندسة الشامل | PHM 021 | د. محمود عثامنة | جامعة عين شمس</p>
+    <p style="margin-top:8px; opacity:0.7">انقر على أي سؤال لإظهار الإجابة • استخدم التبويبات للتنقل بين الأقسام</p>
+  </div>
+</footer>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.style.display='none');
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  event.target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showTab(sectionId, tabId) {
+  // Hide all tab contents in this section
+  const section = document.getElementById(sectionId);
+  section.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+  // Show selected
+  document.getElementById(sectionId + '-' + tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Initially show roadmap
+document.getElementById('roadmap').style.display='block';
+</script>
+
+</body>
+</html>
